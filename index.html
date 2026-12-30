@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#a9d8f6" />
+  <title>Shinchan: Kasukabe Life</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="Kasukabe 3D world"></canvas>
+    <div class="topbar">
+      <div class="brand"><div class="brand-mark">し</div><div><strong>KASUKABE</strong><small>neighborhood life</small></div></div>
+      <div class="status-pill"><span class="sun-icon" id="weather-icon">☀</span><span id="weather-label">Sunny</span><i></i><span id="clock">08:15</span></div>
+      <button class="icon-btn map-btn" id="map-toggle" aria-label="Map">▦</button>
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Menu">☰</button>
+    </div>
+    <div class="left-stack">
+      <div class="player-card"><div class="avatar">し</div><div><b>Shin-chan</b><div class="mood"><span>☺</span> <span id="mood">Feeling curious</span></div></div></div>
+      <div class="quest-card"><div class="quest-kicker"><span class="spark">✦</span> TODAY'S PLAN</div><div class="quest-title" id="quest-title">A little morning errand</div><div class="quest-desc" id="quest-desc">Say hello to Misae at home.</div><div class="quest-progress"><span id="quest-fill"></span></div><div class="quest-foot"><span id="quest-step">1 / 4</span><span>DAILY STORY</span></div></div>
+    </div>
+    <div class="location-chip"><span class="pin">⌖</span><span id="location-name">Nohara Neighborhood</span></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <div id="dialogue" class="dialogue hidden"><div class="dialogue-head"><div class="dialogue-avatar" id="dialogue-avatar">み</div><div><b id="speaker">Misae</b><small>Kasuka-be friend</small></div><button id="dialogue-close" aria-label="Close">×</button></div><p id="dialogue-text"></p><button class="dialogue-next" id="dialogue-next">Sounds good <span>→</span></button></div>
+    <section id="map-panel" class="overlay-panel hidden"><div class="panel-head"><div><small>KASUKABE CITY</small><h2>Neighborhood map</h2></div><button class="close-btn" data-close="map-panel">×</button></div><div class="map-grid" id="map-grid"></div><p class="panel-hint">Tap a discovered place to travel there.</p></section>
+    <section id="menu-panel" class="overlay-panel hidden"><div class="panel-head"><div><small>YOUR LITTLE LIFE</small><h2>Pause & play</h2></div><button class="close-btn" data-close="menu-panel">×</button></div><div class="menu-buttons"><button id="save-btn"><span>▣</span><b>Save game</b><small>Keep your Kasukabe day</small></button><button id="wardrobe-btn"><span>♧</span><b>Outfit color</b><small>Pick Shin-chan's shirt</small></button><button id="weather-btn"><span>☁</span><b>Change weather</b><small>Sunny, cloudy or rainy</small></button><button id="sound-btn"><span>♫</span><b>Sound</b><small>Ambient music: off</small></button></div><div class="menu-note">Your story saves on this device.</div></section>
+    <div class="interaction-hint" id="interaction-hint"><span>◎</span> <b>Interact</b></div>
+    <div class="controls">
+      <div class="joystick" id="joystick"><div class="joy-ring"><div id="joy-knob"></div></div><span class="joy-label">MOVE</span></div>
+      <div class="action-buttons"><button class="action-btn jump-btn" id="jump-btn"><span>↑</span><small>JUMP</small></button><button class="action-btn interact-btn" id="interact-btn"><span>✦</span><small>DO</small></button><button class="action-btn run-btn" id="run-btn"><span>»</span><small>RUN</small></button></div>
+    </div>
+    <div class="mobile-tip" id="mobile-tip">Explore the neighborhood · Tap people and places to say hello</div>
+    <div class="loading" id="loading"><div class="loading-card"><div class="loading-logo">し</div><b>Waking up in Kasukabe…</b><span>Getting the neighborhood ready</span><div class="loading-bar"><i></i></div></div></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
